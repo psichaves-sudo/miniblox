@@ -342,6 +342,45 @@ body.touch #skin{place-items:start end}
   .play{font-size:17px;padding:10px 20px}
   .lu-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}.lu-card{padding:10px}.lu-card small{font-size:11px}
 }
+#pauseFlag{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:600 13px var(--font-body, sans-serif);color:#fff8d8;background:#261840f0;box-shadow:0 3px 0 #0a071b;border:2px solid var(--yellow);border-radius:9px;padding:6px 12px;text-align:center;max-width:65vw;pointer-events:none}
+#pauseFlag.build{top:auto;bottom:115px;transform:translateX(-50%)}
+#pauseRoom{font-size:13px;line-height:1.35;margin-bottom:10px;color:#ffe58a}
+#mpStatus{overflow-wrap:anywhere}
+#mpRetry{margin:6px 0}
+#btnPause{min-height:40px;min-width:88px}
+#missionBox{display:none}
+#skin .actions{position:sticky;bottom:0;padding:8px 0;background:var(--panel)}
+#skin .card{overscroll-behavior:contain;scrollbar-gutter:stable}
+#invite,#pauseInvite{max-width:100%;margin-bottom:6px}
+body.planning #prompt{visibility:hidden}
+body.planning.showPlan #prompt{visibility:visible}
+@media(max-width:890px){
+  body.touch .ttop{gap:4px}
+  body.touch .ttop .tb{padding:0 7px}
+}
+@media(max-width:760px){
+  body.touch #hud .tc{max-width:34vw}
+  body.touch .ttop{top:112px;right:10px;flex-direction:column-reverse}
+}
+body.planning #buildHint,body.planning #tbDash,body.planning #tbSpec,body.planning #tbKit,body.planning #stickL,body.planning #tbAct,body.planning #tbHold,body.planning #toast,body.inPanel #hud,body.inPanel #touchUI,body.inPanel .ntag{visibility:hidden}
+body.touch #pauseFlag{font-size:11px;max-width:60vw;padding:4px 8px}
+body.touch #pauseFlag.build{bottom:auto;top:38%}
+body.touch .tbuild{bottom:max(16px,env(safe-area-inset-bottom,0px))}
+body.touch .tbuild .tb,body.touch .ttop .tb{height:40px}
+body.touch .tbuild .tb{padding:0 13px}
+body.touch #tbCancel{font-size:10px}
+body.touch #skin .card{max-width:min(420px,55vw)}
+@media(max-height:520px){
+  #pause{padding-block:8px}
+  #pause .card{display:flex;flex-direction:column;padding:12px;width:min(94vw,600px);max-width:600px!important}
+  #pause .pause-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px}
+  #pause .pause-tools button{min-height:38px;padding:6px 2px}
+  #pauseMissions{order:1;margin-top:12px}
+  #pause h2{font-size:18px;margin-bottom:6px!important}
+  #pauseRoom{margin-bottom:6px}
+  #btnResume{margin-top:0}
+}
+@media(max-width:760px){body.touch .ttop{top:112px;right:10px;flex-direction:column-reverse;gap:7px}body.touch #tbHold{bottom:105px}body.touch #tbAct{bottom:100px}}
 @media (prefers-reduced-motion:reduce){#toast.show,#combo.pop{animation:none}}
 </style>
 
@@ -392,12 +431,7 @@ body.touch #skin{place-items:start end}
     <div id="bpText">Plantas 0/8</div>
     <div class="missions" id="missionBox"></div>
     <div class="btns">
-      <button class="bbtn" id="btnBook" type="button">Plantas (B)</button>
-      <button class="bbtn" id="btnBench" type="button">Armas (V)</button>
-      <button class="bbtn y" id="btnSkin" type="button">Oficina (K)</button>
-      <button class="bbtn" id="btnSound" type="button">Som</button>
-      <button class="bbtn" id="btnMusic" type="button">Música</button>
-      <button class="bbtn" id="btnPause" type="button">II</button>
+      <button class="bbtn y" id="btnPause" type="button" title="Pausar e abrir o menu (Esc ou P)">Menu</button>
     </div>
   </div>
 
@@ -436,6 +470,7 @@ body.touch #skin{place-items:start end}
       <svg viewBox="0 0 34 30"><rect x="10" y="3" width="14" height="12" rx="2" fill="#f2cd37"/><rect x="13" y="5" width="8" height="5" fill="#7fd8ff"/><rect x="11" y="16" width="5" height="12" fill="#3a3d45"/><rect x="18" y="16" width="5" height="12" fill="#3a3d45"/><rect x="2" y="7" width="7" height="4" fill="#2b2b33"/><rect x="25" y="7" width="7" height="4" fill="#2b2b33"/></svg>
       <span class="bn">Mecha</span><span class="bc2" id="costMech">220</span></button>
   </div>
+  <div id="pauseFlag" role="status" hidden></div>
   <div id="buildHint">Clique para posicionar · muros: arraste para fazer uma fileira, R gira 45° · Esc cancela</div>
   <div id="prompt" hidden></div>
   <div id="toast"></div>
@@ -449,11 +484,13 @@ body.touch #skin{place-items:start end}
     <span class="lbl">DIFICULDADE</span>
     <div class="modes" id="modeList"></div>
     <div class="mp" id="mpBox">
-      <div id="mpStatus" hidden></div>
+      <div id="mpStatus" role="status" hidden></div>
+      <button class="bbtn" id="invite" type="button" hidden>Copiar convite</button>
+      <button class="bbtn y" id="mpRetry" type="button" hidden>Tentar novamente</button>
       <button class="bbtn" id="btnMp" type="button">Jogar com amigos</button>
       <div id="mpPanel" hidden>
-        <div class="mp-row"><button class="bbtn y" id="btnCreate" type="button">Criar sala</button><span class="sub" style="margin:0">ou entre com o código</span><input id="mpCode" maxlength="4" placeholder="CÓDIGO" autocomplete="off" aria-label="Código da sala"><button class="bbtn" id="btnJoin" type="button">Entrar</button></div>
-        <p class="sub" id="mpNote" style="margin:8px 0 0">De 2 a 4 jogadores defendem a mesma vila. Sem chat e sem desconhecidos: só entra quem tem o código.</p>
+        <div class="mp-row"><button class="bbtn y" id="btnCreate" type="button">Criar sala</button><span class="sub" style="margin:0">ou entre com o código</span><input id="mpCode" maxlength="4" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" autocomplete="off" aria-label="Código da sala"><button class="bbtn" id="btnJoin" type="button">Entrar</button></div>
+        <p class="sub" id="mpNote" style="margin:8px 0 0">De 2 a 4 jogadores defendem a mesma vila. Compartilhe o código apenas com amigos. Mantenha o jogo aberto no aparelho que criou a sala.</p>
       </div>
     </div>
     <button class="play" id="btnPlay" type="button">Acender o farol</button>
@@ -546,7 +583,7 @@ body.touch #skin{place-items:start end}
   <button class="tb y" id="tbAct" type="button" hidden>AÇÃO</button>
   <button class="tb g" id="tbHold" type="button" hidden>SEGURAR</button>
   <button class="tb" id="tbKit" type="button">KIT</button>
-  <div class="ttop"><button class="tb" id="tbZoom" type="button">ZOOM</button><button class="tb" id="tbBuild" type="button">CONSTRUIR</button><button class="tb y" id="tbMenu" type="button">MENU</button></div>
+  <div class="ttop"><button class="tb" id="tbBuild" type="button">CONSTRUIR</button><button class="tb y" id="tbMenu" type="button">MENU</button></div>
   <div class="tbuild" id="tbuild" hidden><button class="tb y" id="tbPlace" type="button">COLOCAR</button><button class="tb" id="tbRot" type="button">GIRAR</button><button class="tb" id="tbCancel" type="button">CANCELAR</button></div>
 </div>
 
@@ -569,6 +606,7 @@ body.touch #skin{place-items:start end}
 <div id="pause" class="overlay" hidden>
   <div class="card" style="max-width:380px;text-align:center">
     <h2 style="font-family:var(--font-display);color:var(--yellow);margin:0 0 14px">Pausado</h2>
+    <div id="pauseRoom" hidden></div>
     <div id="pauseMissions"></div>
     <div class="pause-tools">
       <button class="bbtn" id="pmSkin" type="button">Oficina</button>
@@ -576,7 +614,9 @@ body.touch #skin{place-items:start end}
       <button class="bbtn" id="pmBench" type="button">Armas</button>
       <button class="bbtn" id="pmSound" type="button">Som</button>
       <button class="bbtn" id="pmMusic" type="button">Música</button>
+      <button class="bbtn" id="pmZoom" type="button" hidden>Zoom</button>
       <button class="bbtn" id="pmFull" type="button">Tela cheia</button>
+      <button class="bbtn" id="pauseInvite" type="button" hidden>Convite</button>
       <button class="bbtn" id="pmProg" type="button">Progresso</button>
     </div>
     <button class="play" id="btnResume" type="button">Continuar</button>
@@ -2490,6 +2530,7 @@ function endWave() {
   commitAcct();
 }
 function callWaveEarly() {
+  if (pausedWorld()) return;
   if (NET.client) { netSend({ t: 'call' }); return; }
   if (W.phase !== 'calm') return;
   if (W.t > 3) {
@@ -2522,9 +2563,10 @@ const mouse = { x: innerWidth / 2, y: innerHeight * 0.4, l: false, r: false, mid
 const ndc = new THREE.Vector2();
 addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
+  if (e.target.matches?.('input,textarea')) { if (k === 'escape' && S.state === 'prog') closeProg(); return; }
   if (S.state === 'play' && document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
   if (k === ' ' || k.startsWith('arrow')) e.preventDefault();
-  if (keys[k]) return;
+  if (keys[k] || e.repeat) return;
   keys[k] = true;
   if (S.state === 'play') {
     if (k === ' ') tryDash();
@@ -2564,12 +2606,13 @@ function onLeftPress() {
   if (S.state !== 'play') return;
   if (BUILD.mode === 'wall') { BUILD.dragStart = { x: Math.round(groundAim.x), z: Math.round(groundAim.z) }; mouse.suppress = true; return; }
   if (BUILD.mode) { placeBuild(); mouse.suppress = true; return; }
+  if (pausedWorld()) return;
   mouse.queued = 0.3; // a click shorter than one frame still fires
 }
 function onRightPress() { if (S.state !== 'play') return; if (BUILD.mode) cancelBuild(); else special(); }
 function syncButtons(e, canPress) {
   const l = !!(e.buttons & 1), r = !!(e.buttons & 2), mid = !!(e.buttons & 4);
-  if (!l && mouse.l && BUILD.dragStart) finishWallDrag();
+  if (!l && mouse.l && BUILD.dragStart && S.state === 'play') finishWallDrag();
   if (canPress && l && !mouse.l) onLeftPress();
   if (canPress && r && !mouse.r) onRightPress();
   if (!l) mouse.suppress = false;
@@ -2632,6 +2675,7 @@ function updateAim() {
   else { aim.copy(r.origin).addScaledVector(r.direction, 60); aim.y = 1.2; groundAim.copy(aim); groundAim.y = 0; }
   if (groundAim.distanceTo(camera.position) > 160) { groundAim.sub(camera.position).setLength(160).add(camera.position); }
 }
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const camTarget = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
 function updateCamera(dt) {
   if (S.state === 'title') {
@@ -2639,10 +2683,11 @@ function updateCamera(dt) {
     camera.position.set(Math.sin(t) * 30, 17, Math.cos(t) * 30); camera.lookAt(0, 3, 0); return;
   }
   if (S.state === 'skin') {
-    const f = fig.upper.rotation.y;
-    camPos.set(P.x + Math.sin(f) * 4.6 + Math.cos(f) * 1.3, 2.2, P.z + Math.cos(f) * 4.6 - Math.sin(f) * 1.3);
-    camera.position.lerp(camPos, 1 - Math.exp(-5 * dt));
-    camera.lookAt(P.x + Math.cos(f) * 1.3, 1.3, P.z - Math.sin(f) * 1.3);
+    const f = P.aimYaw;
+    const shift = workshopOffset;
+    camPos.set(P.x + Math.sin(f) * 4.6 + Math.cos(f) * shift, P.y + 2.2, P.z + Math.cos(f) * 4.6 - Math.sin(f) * shift);
+    camera.position.copy(camPos);
+    camera.lookAt(P.x + Math.cos(f) * shift, P.y + 1.3, P.z - Math.sin(f) * shift);
     return;
   }
   cam.z = damp(cam.z, cam.zt, 6, dt);
@@ -2687,13 +2732,14 @@ function updateCamera(dt) {
   if (!cam.init) { cam.init = true; cam.pos = camPos.clone(); cam.look = camLook.clone(); }
   const kk = 1 - Math.exp(-14 * dt); cam.pos.lerp(camPos, kk); cam.look.lerp(camLook, kk);
   camPos.copy(cam.pos);
-  if (S.shake > 0) { const s = S.shake * 0.5; camPos.x += rand(-s, s); camPos.y += rand(-s, s); camPos.z += rand(-s, s); }
+  if (S.shake > 0 && !pausedWorld() && !reduceMotion.matches) { const s = S.shake * 0.5; camPos.x += rand(-s, s); camPos.y += rand(-s, s); camPos.z += rand(-s, s); }
   camera.position.copy(camPos); camera.lookAt(cam.look);
 }
 
 /* ======================= PLAYER ACTIONS ======================= */
 function speed() { return P.baseSpeed * UP.speed * (P.horse ? 1.8 : P.legs === 'spider' ? 1.35 : 1) * (sdSafe(P.x, P.z) > 0 && P.light <= 0 && !P.horse ? 0.62 : 1) * (P.slowT > 0 ? 0.55 : 1); }
 function tryDash() {
+  if (pausedWorld()) return;
   if (P.dashCd > 0 || P.air) return;
   let dx = 0, dz = 0; const iv = inputVec(); dx = iv.x; dz = iv.z;
   if (!dx && !dz) { dx = Math.sin(P.aimYaw); dz = Math.cos(P.aimYaw); }
@@ -2782,6 +2828,7 @@ function golemImpact() {
   SFX.smash(); S.shake = Math.max(S.shake, 0.4);
 }
 function special() {
+  if (pausedWorld()) return;
   if (P.mech) { mechSpecial(); return; }
   if (P.horse) { if (P.horse.manualCd <= 0) horseKick(P.horse, true); return; }
   if (P.specCd > 0 || P.air) return;
@@ -2813,6 +2860,7 @@ function explodeAt(x, z, R, dmg, color, knock, hurtTrees) {
   sparks.burst(x, 0.8, z, 16, color, 8);
 }
 function hurtPlayer(d, sx, sz) {
+  if (S.state !== 'play' || pausedWorld()) return;
   d *= MODE.dmg * (1 - Math.min(0.5, UP.armor));
   if (P.mech) { damageMech(d); return; }
   if (P.horse && !P.dead) {
@@ -2850,6 +2898,7 @@ function nearestChest(range) { range = range || 2.8; for (const c of chests) if 
 function nearestMech() { for (const s of structures) if (s.kind === 'mech' && Math.hypot(s.x - P.x, s.z - P.z) < 3.9) return s; return null; }
 function nearestBeacon() { let best = null, bd = 5; for (const b of beacons) { const d = Math.hypot(b.x - P.x, b.z - P.z) - b.rad; if (d < bd) { bd = d; best = b; } } return best; }
 function interact() {
+  if (pausedWorld()) return;
   if (NET.client) {
     if (S.time - (S.clientNoteT || -99) > 6) { S.clientNoteT = S.time; toast('Com o anfitrião', 'Nesta versão, baús, módulos, cavalos, kits e o Mecha ficam com quem criou a sala'); }
     return;
@@ -3337,6 +3386,7 @@ function cost(type) {
 }
 function isUnlocked(t) { return !BUILD_BP[t] || hasBP(BUILD_BP[t]); }
 function toggleBuild(type) {
+  if (P.dead || S.state !== 'play') return;
   if (BUILD.mode === type) { cancelBuild(); return; }
   if (!isUnlocked(type)) { SFX.error(); toast('Planta necessária', 'Encontre os fragmentos de ' + BP[BUILD_BP[type]].name + ' na névoa'); return; }
   cancelBuild(); BUILD.mode = type; BUILD.ghost = GHOSTS[type](); scene.add(BUILD.ghost); SFX.snap(); updateBuildBar();
@@ -4120,9 +4170,15 @@ function buildBookUI() {
 }
 function openBook() { if (S.state !== 'play') return; releaseLock(); cancelBuild(); S.state = 'book'; buildBookUI(); $('book').hidden = false; mouse.l = false; }
 function closeBook() { S.state = 'play'; $('book').hidden = true; }
-function openSkin() { if (S.state !== 'play') return; releaseLock(); if (P.horse) { toast('Desça do cavalo primeiro', 'A Oficina precisa do boneco a pé'); return; } if (P.mech) { toast('Saia do Mecha primeiro', 'A Oficina precisa do boneco a pé'); return; } cancelBuild(); S.state = 'skin'; buildSkinUI(); $('skin').hidden = false; mouse.l = false; }
+let workshopOffset = 1.8;
+function openSkin() { if (S.state !== 'play') return; releaseLock(); if (P.horse) { toast('Desça do cavalo primeiro', 'A Oficina precisa do boneco a pé'); return; } if (P.mech) { toast('Saia do Mecha primeiro', 'A Oficina precisa do boneco a pé'); return; } cancelBuild(); S.state = 'skin'; S.shake = 0; animateFig(0); buildSkinUI(); $('skin').hidden = false; workshopOffset = clamp(2.6 * $('skin').firstElementChild.offsetWidth / innerHeight,1.4,2.3); mouse.l = false; }
 function closeSkin() { S.state = 'play'; $('skin').hidden = true; }
-function setPause(on) { if (on && S.state === 'play') { releaseLock(); S.state = 'paused'; $('pauseMissions').innerHTML = '<div class="missions">' + missionsHTML() + '</div>'; $('pause').hidden = false; mouse.l = false; } else if (!on && S.state === 'paused') { S.state = 'play'; $('pause').hidden = true; } }
+function setPause(on) { if (on && S.state === 'play') {
+  $('pauseRoom').hidden = false;
+  $('pauseInvite').hidden = !NET.host || NET.reconnecting;
+  $('pauseInvite').textContent = 'Convite';
+  $('pauseRoom').textContent = NET.active ? 'Sala ' + ROOM + ' · ' + (NET.host ? (NET.peer?.disconnected ? 'Reconectando a sala…' : 'Compartilhe o código com seus amigos') : 'Pausa da equipe') : 'Jogo solo · Para convidar amigos, crie uma sala na tela inicial.';
+  releaseLock(); S.state = 'paused'; if (BUILD.dragStart) cancelBuild(); $('pauseMissions').innerHTML = '<div class="missions">' + missionsHTML() + '</div>'; $('pause').hidden = false; mouse.l = false; } else if (!on && S.state === 'paused') { S.state = 'play'; $('pause').hidden = true; } }
 function rollCards() {
   const avail = CARDS.filter(c => (UP.taken[c.id] || 0) < c.max), out = [];
   while (out.length < 3 && avail.length) {
@@ -4146,6 +4202,7 @@ function openLevelUp() {
     const st = document.createElement('span'); st.className = 'st'; st.textContent = 'Encaixado ' + (UP.taken[c.id] || 0) + ' de ' + c.max;
     b.append(k, r, n, d, st); b.onclick = () => pickCard(i); box.appendChild(b);
   });
+  if (!S.cards.length) { XP.pending = 0; S.state = 'play'; return; }
   $('levelup').hidden = false; SFX.levelUp(); MUSIC.levelUp();
 }
 function pickCard(i) {
@@ -4154,25 +4211,23 @@ function pickCard(i) {
   $('levelup').hidden = true; S.state = 'play'; S.cards = null;
   SFX.snap(); sparks.burst(P.x, 1.5, P.z, 24, '#9dff7a', 6);
 }
-function toggleMusic() { MUSIC.init(SFX.audio()); const on = MUSIC.toggle(); save.music = on; writeSave(); $('btnMusic').textContent = on ? 'Música' : 'Sem música'; }
-function toggleSound() { const m = SFX.toggle(); $('btnSound').textContent = m ? 'Mudo' : 'Som'; }
-$('btnSkin').onclick = () => { SFX.init(); openSkin(); };
+function toggleMusic() { MUSIC.init(SFX.audio()); save.music = MUSIC.toggle(); writeSave(); $('pmMusic').textContent = save.music ? 'Música' : 'Sem música'; }
+function toggleSound() { $('pmSound').textContent = SFX.toggle() ? 'Sem som' : 'Som'; }
+$('pmMusic').textContent = save.music ? 'Música' : 'Sem música';
 $('btnSkinClose').onclick = closeSkin;
-$('btnBench').onclick = () => { SFX.init(); openBench(); };
+
 $('btnBenchClose').onclick = closeBench;
 $('btnBenchBuild').onclick = buildWeapon;
-$('btnBook').onclick = () => { SFX.init(); openBook(); };
+
 $('btnBookClose').onclick = closeBook;
-$('btnSound').onclick = () => { SFX.init(); toggleSound(); };
-$('btnMusic').onclick = () => { SFX.init(); toggleMusic(); };
-$('btnMusic').textContent = save.music ? 'Música' : 'Sem música';
+
 $('btnPause').onclick = () => setPause(true);
 $('btnResume').onclick = () => setPause(false);
 $('pmSkin').onclick = () => { setPause(false); openSkin(); };
 $('pmBook').onclick = () => { setPause(false); openBook(); };
 $('pmBench').onclick = () => { setPause(false); openBench(); };
-$('pmSound').onclick = () => { SFX.init(); toggleSound(); $('pmSound').textContent = SFX.muted ? 'Sem som' : 'Som'; };
-$('pmMusic').onclick = () => { toggleMusic(); $('pmMusic').textContent = MUSIC.enabled ? 'Música' : 'Sem música'; };
+$('pmSound').onclick = () => { SFX.init(); toggleSound(); };
+$('pmMusic').onclick = toggleMusic;
 $('pmFull').onclick = () => goFullscreen();
 function goFullscreen() {
   const el = document.documentElement;
@@ -4189,6 +4244,7 @@ function gameOver(why) {
   if (NET.host) netBroadcast({ t: 'over', why });
   releaseLock(); $('xhair').hidden = true; $('xhint').hidden = true;
   S.state = 'over';
+  for (const id of ['pause','levelup','skin','book','bench','prog','touchUI']) $(id).hidden = true;
   if (W.n - 1 > save.best) { save.best = W.n - 1; }
   const survived = Math.max(0, W.phase === 'calm' ? W.n : W.n - 1);
   if (survived > (save.bestBy[save.mode] || 0)) save.bestBy[save.mode] = survived;
@@ -4222,11 +4278,11 @@ function buildModeUI() {
 }
 buildModeUI();
 $('btnPlay').onclick = () => {
-  if (NET.client && !NET.welcomed) return;
+  if ((NET.client && !NET.welcomed) || (NET.host && !NET.peer)) return;
   SFX.init(); MUSIC.init(SFX.audio()); SFX.snap();
   S.started = true;
   if (TOUCH) { $('touchUI').hidden = false; goFullscreen(); }
-  MODE = MODES[save.mode] || MODES.guardiao;
+  MODE = NET.client ? MODE : (MODES[save.mode] || MODES.guardiao);
   W.t = MODE.calm0; W.nextMod = null;
   S.studs = MODE.studs + acctPerkStuds();
   P.light = 100; P.kits = MODE === MODES.explorador ? 2 : 1;
@@ -4358,6 +4414,7 @@ function buyKit(v) {
   toast('Kit de travessia comprado', 'Aperte T na névoa para recarregar a lanterna');
 }
 function useKit() {
+  if (pausedWorld()) return;
   if (P.kits <= 0) { SFX.error(); toast('Sem kits de travessia', 'Compre com a lampadeira na praça ou nas vilas acesas'); return; }
   P.kits--; P.light = Math.min(200, P.light + 100); P.kitT = 25; P.lowWarned = false;
   SFX.levelUp(); ringFx(P.x, P.z, 7, '#fff2a8', 0.6); sparks.burst(P.x, 1.6, P.z, 30, '#fff4c0', 6);
@@ -4520,15 +4577,72 @@ function updateVillages(dt) {
 /* ======================= MULTIPLAYER (co-op, phone to phone) ======================= */
 // The phone that creates the room runs the world: monsters, waves, buildings, chests. Guests move their own
 // hero, send shots and build requests, and draw the world from ~12 updates per second.
-const MP_LIVE = new Set(['paused', 'levelup', 'skin', 'book', 'bench', 'prog']);
+// The host stops simulation for everyone. Keep the channel, building tools and menus alive.
+const PAUSES = new Map(Object.entries({ paused:'menu', levelup:'habilidade', skin:'oficina', book:'plantas', bench:'armas', prog:'progresso', building:'montagem' }));
+let remotePause = '', wasPaused = false, lastPanel = '', lastLocalPause = '';
+function localPause() {
+  if (!S.started || S.state === 'over') return '';
+  if (PAUSES.has(S.state)) return S.state;
+  return BUILD.mode || document.body.classList.contains('buildOpen') ? 'building' : '';
+}
+function pauseOwner() {
+  if (NET.host) for (const r of REMOTES.values()) if (r.pause) return r.name + ' · ' + PAUSES.get(r.pause);
+  return NET.client ? remotePause : '';
+}
+function pausedWorld() { return !!(localPause() || pauseOwner() || (NET.client && S.started && NET.waitStart)); }
+function clearInput() {
+  for (const k in keys) keys[k] = false;
+  mouse.l = mouse.r = mouse.mid = mouse.suppress = TS.fire = false;
+  mouse.queued = S.shake = NET.holdAcc = 0;
+  for (const st of [TS.move, TS.aim]) {
+    st.id = null; st.mag = st.x = st.y = 0; stickEl(st).classList.remove('on');
+  }
+  TS.aim.armed = true; stickHome();
+}
+function syncPause() {
+  const panel = PAUSES.has(S.state) ? S.state : '';
+  if (panel !== lastPanel) {
+    if (panel) { document.body.classList.remove('buildOpen'); clearInput(); }
+    document.body.classList.toggle('inPanel', !!panel); lastPanel = panel;
+    updateXhair();
+  }
+  const own = localPause();
+  if (NET.client && NET.welcomed && own !== lastLocalPause) netSend({ t:'pause', state:own });
+  if (NET.host && own !== lastLocalPause) NET.snapT = 0;
+  lastLocalPause = own;
+  const paused = pausedWorld();
+  if (paused !== wasPaused) {
+    clearInput(); wasPaused = paused;
+    document.body.classList.toggle('planning', paused);
+    if (!paused && S.state === 'play') P.invuln = Math.max(P.invuln, 0.65);
+  }
+  const flag = $('pauseFlag');
+  document.body.classList.toggle('showPlan', !!BUILD.mode);
+  flag.hidden = !paused || !!panel || S.state !== 'play';
+  if (!flag.hidden) {
+    const build = own === 'building';
+    flag.classList.toggle('build', build);
+    setText('pauseFlag', build ? (TOUCH ? 'Pausa · Montagem' : 'Pausa · Montagem · Esc para sair') :
+      NET.waitStart ? 'Aguardando o anfitrião iniciar' : 'Pausa de ' + pauseOwner());
+  }
+  return paused;
+}
 const MTYPES = Object.keys(MDEF);
 const NICKS = ['Bloco Azul', 'Pino Dourado', 'Tijolo Veloz', 'Lanterna Brava', 'Farol Pequeno', 'Placa Verde', 'Engrenagem', 'Peça Rara', 'Faísca', 'Telhado Vermelho'];
+if (typeof loaded.nick === 'string' && NICKS.some(n => loaded.nick.startsWith(n+' ') && /^[1-9][0-9]$/.test(loaded.nick.slice(n.length+1)))) save.nick = loaded.nick;
 if (!save.nick) { save.nick = pick(NICKS) + ' ' + (10 + Math.floor(Math.random() * 90)); writeSave(); }
 const PEER_OPTS = (() => {
-  const o = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } };
-  const p = QS.get('peer'); if (p) { const [h, port] = p.split(':'); Object.assign(o, { host: h, port: +port || 9000, path: '/', secure: false }); }
+  // Independent STUN providers cover networks where port 19302 is unavailable.
+  const config = { iceServers: [{ urls: 'stun:stun.cloudflare.com:3478' },
+    { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+  const o = { debug: 0, config, pingInterval: 5000 };
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    const p = QS.get('peer');
+    if (p) { const [h, port] = p.split(':'); Object.assign(o, { host: h, port: +port || 9000, path: '/', secure: false }); }
+  }
   return o;
 })();
+function safeNick(name) { return String(name || 'Amigo').replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚãõÃÕçÇêâûôÊÂÛÔ ]/g, '').trim().slice(0,20) || 'Amigo'; }
 function netStatus(html) { const el = $('mpStatus'); el.hidden = !html; el.innerHTML = html; }
 function netSend(m) { if (NET.conn && NET.conn.open) try { NET.conn.send(m); } catch (e) {} }
 function netBroadcast(m) { for (const r of REMOTES.values()) if (r.conn.open) try { r.conn.send(m); } catch (e) {} }
@@ -4548,6 +4662,7 @@ function targetFor(m) {
 }
 function hurtTG(d, sx, sz) { if (TG === P || !TG) hurtPlayer(d, sx, sz); else netHurt(TG, d, sx, sz); }
 function netHurt(r, d, sx, sz, slow) {
+  if (pausedWorld() || r.pause) return;
   if (S.time - (r.hurtT || -9) < 0.35 && !slow) return; r.hurtT = S.time;
   if (r.conn && r.conn.open) try { r.conn.send({ t: 'hurt', d: r2(d), sx: sx === undefined ? null : r1(sx), sz: sz === undefined ? null : r1(sz), slow: !!slow }); } catch (e) {}
 }
@@ -4574,50 +4689,173 @@ function animFriend(o, dt) {
   else tag.style.display = 'none';
 }
 function removeFriend(map, id) { const o = map.get(id); if (!o) return; scene.remove(o.fig.root); dropTag(o); map.delete(id); }
-// --- start
+// Connection setup has separate deadlines for signaling, WebRTC and the welcome message.
+let deadline, retryTimer, hostRetry, hostAttempts = 0;
+const roomId = 'miniblox-' + ROOM.toLowerCase();
+const roomLabel = '<b>' + ROOM + '</b>';
+const netHint = 'Confira se o anfitrião criou a sala e mantém a aba aberta. Se possível, usem o mesmo Wi-Fi, fora da rede de visitantes.';
+function clearDeadline() { clearTimeout(deadline); clearTimeout(retryTimer); }
+function showRetry(message) {
+  clearDeadline(); netStatus(message); $('mpRetry').hidden = false;
+  $('btnPlay').disabled = true;
+}
+function releasePeer() {
+  clearDeadline();
+  const p = NET.peer;
+  NET.peer = null; NET.conn = null;
+  if (p && !p.destroyed) p.destroy();
+}
 function netStart() {
   if (!NET.active) return;
-  if (typeof Peer === 'undefined') { netStatus('Não foi possível carregar a conexão entre celulares. Verifique a internet e recarregue.'); return; }
-  const id = 'miniblox-' + ROOM.toLowerCase();
-  if (NET.host) {
-    netStatus('Criando a sala…');
-    NET.peer = new Peer(id, PEER_OPTS);
-    NET.peer.on('open', () => netStatus('Sala <b>' + ROOM + '</b> pronta. Passe este código para até 3 amigos e toque em <i>Começar partida</i> quando quiser: eles podem entrar depois.'));
-    NET.peer.on('connection', c => { c.on('data', m => hostMsg(c, m)); c.on('close', () => hostDrop(c)); c.on('error', () => hostDrop(c)); });
-    NET.peer.on('error', e => netStatus(e.type === 'unavailable-id' ? 'Já existe uma sala com o código ' + ROOM + '. Volte e crie outra.' : 'Problema de conexão (' + e.type + '). Recarregue a página.'));
-  } else {
-    netStatus('Procurando a sala <b>' + ROOM + '</b>…'); $('btnPlay').disabled = true;
-    NET.peer = new Peer(PEER_OPTS);
-    NET.peer.on('open', () => {
-      const c = NET.peer.connect(id, { reliable: true, serialization: 'json' }); NET.conn = c;
-      c.on('open', () => c.send({ t: 'hello', name: save.nick, skin: save.skin, v: 1 }));
-      c.on('data', clientMsg); c.on('close', netLost); c.on('error', netLost);
-    });
-    NET.peer.on('error', e => netStatus(e.type === 'peer-unavailable' ? 'A sala <b>' + ROOM + '</b> não foi encontrada. Confira o código ou peça para seu amigo criar de novo.' : 'Problema de conexão (' + e.type + '). Recarregue a página.'));
+  $('btnPlay').disabled = true;
+  $('mpRetry').hidden = true;
+  if (typeof Peer === 'undefined') { showRetry('A conexão não carregou. Confira a internet e reabra o jogo.'); return; }
+  if (!navigator.onLine && !window.MBX_LOCAL) { showRetry('Sem internet. Conecte o aparelho para jogar com amigos.'); return; }
+  if (NET.host) startHost();
+  else startGuest(1);
+}
+function startHost() {
+  netStatus('Criando a sala…');
+  const p = NET.peer = new Peer(roomId, PEER_OPTS);
+  let registered = false;
+  function fail(msg) {
+    if (NET.peer !== p || registered) return;
+    releasePeer(); showRetry(msg);
   }
+  deadline = setTimeout(() => fail('O serviço de salas não respondeu. Confira a internet e tente de novo.'), 14000);
+  p.on('open', () => {
+    if (NET.peer !== p) return;
+    clearDeadline(); clearTimeout(hostRetry);
+    $('invite').hidden = false;
+    registered = true; hostAttempts = 0; NET.reconnecting = false;
+    $('btnPlay').disabled = false;
+    if (S.state === 'title') {
+      if (REMOTES.size) hostLobby();
+      else netStatus('Sala ' + roomLabel + ' pronta. Convide até 3 amigos. Mantenha este jogo aberto durante a partida.');
+    } else toast('Sala ' + ROOM + ' reconectada', 'Seus amigos já podem entrar.');
+  });
+  p.on('connection', c => {
+    const timer = setTimeout(() => { if (!c.rid) c.close(); }, 18000);
+    c.on('data', m => { if (m?.t === 'hello') clearTimeout(timer); hostMsg(c, m); });
+    const drop = () => { clearTimeout(timer); hostDrop(c); };
+    c.on('close', drop); c.on('error', drop);
+  });
+  p.on('disconnected', () => { if (registered && NET.peer === p) reconnectHost(); });
+  p.on('error', e => {
+    if (NET.peer !== p) return;
+    if (!registered) {
+      if (e.type === 'unavailable-id') fail('O código ' + roomLabel + ' já está em uso. Saia e crie outra sala.');
+      else fail('Não consegui criar a sala. Confira a internet e tente de novo.');
+    } else if (p.disconnected) reconnectHost();
+  });
+}
+function reconnectHost() {
+  const p = NET.peer;
+  if (!NET.host || !p || !p.disconnected || S.state === 'over') return;
+  NET.reconnecting = true; $('invite').hidden = true;
+  if (S.state === 'title') netStatus('Sala ' + roomLabel + ' · Reconectando para receber novos amigos…');
+  clearTimeout(hostRetry);
+  if (p.destroyed || hostAttempts >= 5) {
+    if (S.state === 'title') { netStatus('Sala indisponível para novos amigos. Saia e crie outra.'); }
+    else toast('Novas entradas indisponíveis', 'O anfitrião precisa recriar a sala para novos convites.');
+    return;
+  }
+  hostRetry = setTimeout(() => {
+    if (NET.peer !== p || !p.disconnected || p.destroyed) return;
+    hostAttempts++;
+    try { p.reconnect(); } catch (_) { reconnectHost(); }
+  }, Math.min(1000 * (hostAttempts + 1), 5000));
+}
+function startGuest(attempt) {
+  releasePeer();
+  NET.lostShown = false; NET.welcomed = false;
+  $('btnPlay').disabled = true; $('mpRetry').hidden = true;
+  const p = NET.peer = new Peer(PEER_OPTS);
+  const active = () => NET.peer === p && !NET.welcomed;
+  const fail = (reason, final = false) => {
+    if (!active()) return;
+    releasePeer();
+    if (!navigator.onLine && !window.MBX_LOCAL) { showRetry('Sem internet. Conecte o aparelho para entrar na sala.'); return; }
+    if (attempt < 2 && !final) {
+      netStatus('Nova tentativa de conexão com a sala ' + roomLabel + '…');
+      retryTimer = setTimeout(() => startGuest(attempt + 1), 1100);
+    } else showRetry(reason);
+  };
+  const signaling = 'O serviço de salas não respondeu. Verifique a internet ou tente outra rede.';
+  const direct = 'Não foi possível ligar este aparelho à sala ' + roomLabel + '. ' + netHint;
+  netStatus('Procurando a sala ' + roomLabel + '… Tentativa ' + attempt + ' de 2.');
+  deadline = setTimeout(() => fail(signaling), 10000);
+  p.on('open', () => {
+    if (!active() || NET.conn) return;
+    clearDeadline();
+    netStatus('Conectando os aparelhos · Sala ' + roomLabel + ' · ' + attempt + '/2');
+    deadline = setTimeout(() => fail(direct), 12500);
+    const c = NET.conn = p.connect(roomId, { reliable: true, serialization: 'json' });
+    if (!c) return fail(direct);
+    c.on('open', () => {
+      if (!active()) return;
+      clearDeadline();
+      netStatus('Aguardando o anfitrião · Sala ' + roomLabel + '…');
+      deadline = setTimeout(() => fail('O anfitrião não respondeu. ' + netHint), 6500);
+      c.send({ t:'hello', name:save.nick, skin:save.skin, v:2 });
+    });
+    c.on('data', m => {
+      if (NET.peer !== p || NET.conn !== c || !m) return;
+      if (m.t === 'full') return fail('A sala ' + roomLabel + ' já tem 4 jogadores.', true);
+      if (m.t === 'welcome' && !NET.welcomed) { clientWelcome(m); clearDeadline(); return; }
+      clientMsg(m);
+    });
+    const closed = () => {
+      if (NET.peer !== p || NET.conn !== c) return;
+      if (NET.welcomed) netLost(); else fail(direct);
+    };
+    c.on('close', closed); c.on('error', closed);
+  });
+  p.on('error', e => {
+    if (!active()) return;
+    if (e.type === 'peer-unavailable') fail('A sala ' + roomLabel + ' não foi encontrada. Confira o código e se o jogo do anfitrião está aberto.');
+    else fail(NET.conn ? direct : signaling);
+  });
 }
 function netLost() {
-  if (NET.lostShown) return; NET.lostShown = true;
-  if (S.state === 'title') netStatus('A conexão com a sala caiu. Recarregue para tentar de novo.');
+  if (NET.lostShown || S.state === 'over') return;
+  NET.lostShown = true; NET.welcomed = false; releasePeer();
+  if (S.state === 'title') showRetry('A conexão com a sala caiu. Você pode entrar de novo.');
   else gameOver('A conexão com a sala caiu. Toque em Montar de novo para tentar entrar outra vez.');
 }
+$('mpRetry').onclick = () => { if (typeof Peer === 'undefined') location.reload(); else netStart(); };
+addEventListener('online', () => {
+  if (NET.host && NET.peer?.disconnected) { hostAttempts = 0; reconnectHost(); }
+  else if (NET.active && S.state === 'title' && !$('mpRetry').hidden) netStart();
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && NET.host && NET.peer?.disconnected) { hostAttempts = 0; reconnectHost(); }
+});
 // --- host side
 function rosterList() { const l = [[0, save.nick, save.skin]]; for (const r of REMOTES.values()) l.push([r.id, r.name, r.skin]); return l; }
 function treeBits() { let out = ''; for (let i = 0; i < trees.n; i += 6) { let v = 0; for (let k = 0; k < 6; k++) if (trees.alive[i + k]) v |= 1 << k; out += String.fromCharCode(48 + v); } return out; }
 function hostMsg(c, m) {
   if (!m || typeof m !== 'object') return;
   if (m.t === 'hello') {
+    if (c.rid) return;
+    if (S.state === 'over') { c.close(); return; }
     if (REMOTES.size >= 3) { try { c.send({ t: 'full' }); } catch (e) {} setTimeout(() => c.close(), 400); return; }
     const id = ++NET.nextId;
-    const r = { id, conn: c, name: String(m.name || 'Amigo').slice(0, 20), skin: m.skin || {}, x: rand(-3, 3), z: 6, y: 0, ay: 0, my: 0, mv: 0, hp: 100, mhp: 100, dead: false, mech: null, horse: null, arm: 'blaster' };
+    const r = { id, conn: c, seen: performance.now(), pause: '', name: safeNick(m.name), skin: m.skin || {}, x: rand(-3, 3), z: 6, y: 0, ay: 0, my: 0, mv: 0, hp: 100, mhp: 100, dead: false, mech: null, horse: null, arm: 'blaster' };
     r.fig = makeFriendFig(r.skin); REMOTES.set(id, r); c.rid = id;
     c.send({ t: 'welcome', id, mode: save.mode, started: !!S.started, chests: chests.map(k => [r1(k.x), r1(k.z), k.bp || 0, k.opened ? 1 : 0]), trees: treeBits(), roster: rosterList() });
     netBroadcast({ t: 'roster', l: rosterList() }); hostStructs();
     toast(r.name + ' entrou na sala', REMOTES.size + 1 + ' jogadores defendendo a luz');
     hostLobby(); return;
   }
-  const r = REMOTES.get(c.rid); if (!r) return;
+  const r = REMOTES.get(c.rid); if (!r || r.conn !== c) return;
   r.seen = performance.now();
+  if (m.t === 'pause' || m.t === 'st') {
+    const state = PAUSES.has(m.state) ? m.state : '';
+    if (r.pause !== state) { r.pause = state; NET.snapT = 0; }
+    if (m.t === 'pause') return;
+  }
+  if (pausedWorld() && m.t !== 'st' && m.t !== 'build') return;
   if (m.t === 'st') { r.x = +m.x || 0; r.z = +m.z || 0; r.ay = +m.ay || 0; r.my = +m.my || 0; r.mv = m.mv ? 1 : 0; r.hp = +m.hp; r.mhp = +m.mhp || 100; r.dead = !!m.dead; r.arm = m.arm; }
   else if (m.t === 'fire' && m.b && !r.dead) { const b = m.b; b.team = 'p'; b.owner = r.id; b.ghost = false; b.dmg = Math.min(200, +b.dmg || 10); fireBullet(b); }
   else if (m.t === 'ex' && !r.dead) explodeAt(+m.x, +m.z, Math.min(8, +m.R || 3), Math.min(120, +m.dmg || 10), m.color || '#ffe58a', +m.knock || 6, !!m.trees);
@@ -4636,7 +4874,7 @@ function hostMsg(c, m) {
   }
 }
 function hostDrop(c) {
-  const r = REMOTES.get(c.rid); if (!r) return;
+  const r = REMOTES.get(c.rid); if (!r || r.conn !== c) return;
   removeFriend(REMOTES, r.id); netBroadcast({ t: 'roster', l: rosterList() });
   toast(r.name + ' saiu da sala', ''); hostLobby();
 }
@@ -4649,7 +4887,7 @@ function hostSnapshot() {
   for (const r of REMOTES.values()) p.push([r.id, r1(r.x), r1(r.z), r2(r.ay), r2(r.my), r.mv, Math.round(r.hp), r.mhp, r.dead ? 1 : 0, r.arm]);
   const boss = monsters.find(m => m.d.boss);
   netBroadcast({
-    t: 's', p, st: S.studs, bb: S.builtBeacons,
+    t: 's', pause: localPause() ? save.nick + ' · ' + PAUSES.get(localPause()) : pauseOwner(), started: !!S.started, p, st: S.studs, bb: S.builtBeacons,
     m: monsters.map(m => [m.nid, MTYPES.indexOf(m.type), r1(m.x), r1(m.z), r2(m.yaw), r1(m.g.position.y), r2(m.g.scale.x), m.elite ? 1 : 0]),
     w: [W.n, W.phase === 'wave' ? 1 : 0, r1(W.t), W.queue.length, W.mod || '', W.nextMod || ''],
     boss: boss ? [boss.type, Math.round(Math.max(0, boss.hp) / boss.maxHp * 1000)] : null,
@@ -4659,7 +4897,7 @@ function hostSnapshot() {
 // --- guest side
 function clientMsg(m) {
   if (!m || typeof m !== 'object') return;
-  if (m.t === 'welcome') clientWelcome(m);
+  if (m.t === 'welcome' && !NET.welcomed) clientWelcome(m);
   else if (m.t === 'full') { NET.lostShown = true; netStatus('A sala <b>' + ROOM + '</b> já tem 4 jogadores.'); }
   else if (m.t === 'roster') clientRoster(m.l);
   else if (m.t === 's') clientSnap(m);
@@ -4669,14 +4907,14 @@ function clientMsg(m) {
   else if (m.t === 'bye') netLost();
   else if (m.t === 'over') gameOver(m.why || 'A névoa venceu.');
 }
-function clientRoster(l) { NET.roster = new Map(l.map(([id, name, skin]) => [id, { name, skin }])); for (const [id, o] of OTHERS) { const r = NET.roster.get(id); if (!r) removeFriend(OTHERS, id); else o.name = r.name; } }
+function clientRoster(l) { NET.roster = new Map(l.map(([id, name, skin]) => [id, { name:safeNick(name), skin }])); for (const [id, o] of OTHERS) { const r = NET.roster.get(id); if (!r) removeFriend(OTHERS, id); else o.name = r.name; } }
 function clientWelcome(m) {
-  NET.id = m.id; NET.welcomed = true; MODE = MODES[m.mode] || MODE; clientRoster(m.roster || []);
+  NET.id = m.id; NET.waitStart = !m.started; NET.lastSnap = performance.now(); MODE = MODES[m.mode] || MODE; clientRoster(m.roster || []);
   for (const c of chests) scene.remove(c.g); chests.length = 0;
   for (const [x, z, bp, op] of m.chests || []) { makeChest(x, z, bp || null); const c = chests[chests.length - 1]; if (op) clientChestOpen(c); }
   const bits = m.trees || ''; for (let i = 0; i < trees.n; i++) { const v = (bits.charCodeAt(Math.floor(i / 6)) - 48) >> (i % 6) & 1; trees.alive[i] = v; treeMatrix(i); }
   for (const t of tMeshes) t.instanceMatrix.needsUpdate = true;
-  $('btnPlay').disabled = false;
+  NET.welcomed = true; $('btnPlay').disabled = false;
   netStatus('Você entrou na sala <b>' + ROOM + '</b>' + (NET.roster.get(0) ? ' de ' + NET.roster.get(0).name : '') + '. ' + (m.started ? 'A partida já começou: toque em <i>Entrar na partida</i>.' : 'Você já pode entrar; as ondas começam quando o anfitrião iniciar.'));
 }
 function clientChestOpen(c) { if (!c || c.opened) return; c.opened = true; c.open = 1; c.lid.rotation.x = -1.9; c.g.remove(c.beam); if (c.paper) c.paper.visible = false; }
@@ -4735,6 +4973,8 @@ function clientFx(f) {
 }
 function clientSnap(m) {
   NET.lastSnap = performance.now();
+  remotePause = typeof m.pause === 'string' ? m.pause.slice(0, 60) : '';
+  NET.waitStart = m.started === false;
   S.studs = m.st; S.builtBeacons = m.bb || 0;
   const [n, wave, t, ql, mod, nmod] = m.w;
   if (S.started && wave && W.phase !== 'wave') { SFX.horn(); toast('Onda ' + n + (mod ? ' · ' + WAVE_MODS[mod].name : ''), mod ? WAVE_MODS[mod].desc : 'Os monstros saem da névoa!'); }
@@ -4779,29 +5019,40 @@ function clientUpdateMonsters(dt) {
   }
 }
 function netTick(dt) {
-  if (!NET.active) return;
+  if (!NET.active || S.state === 'over') return;
+  if (NET.client && NET.welcomed && performance.now() - NET.lastSnap > 22000) { netLost(); return; }
   if (NET.host) {
     const now = performance.now();
     for (const r of [...REMOTES.values()]) { if (r.seen && now - r.seen > 12000) { try { r.conn.close(); } catch (e) {} hostDrop(r.conn); continue; } animFriend(r, dt); }
     NET.snapT -= dt; if (NET.snapT <= 0 && REMOTES.size) { NET.snapT = 1 / 12; hostSnapshot(); }
     NET.structT -= dt; if (NET.structT <= 0 && REMOTES.size) { NET.structT = 0.5; hostStructs(); }
-    if (S.state !== 'title') setText('roomTag', 'Sala ' + ROOM + ' · ' + (REMOTES.size + 1) + (REMOTES.size ? ' jogadores' : ' jogador'));
+    if (S.state !== 'title') setText('roomTag', 'Sala ' + ROOM + ' · ' + (NET.reconnecting ? 'Reconectando · ' : '') + (REMOTES.size + 1) + (REMOTES.size ? ' jogadores' : ' jogador'));
   } else {
     for (const o of OTHERS.values()) animFriend(o, dt);
     NET.sendT -= dt;
-    if (NET.sendT <= 0 && NET.welcomed) { NET.sendT = 1 / 15; netSend({ t: 'st', x: r1(P.x), z: r1(P.z), ay: r2(P.aimYaw), my: r2(P.moveYaw), mv: P.moving > 0.3 ? 1 : 0, hp: Math.round(P.hp), mhp: P.maxHp, dead: P.dead ? 1 : 0, arm: P.arm }); }
+    if (NET.sendT <= 0 && NET.welcomed) { NET.sendT = 1 / 15; netSend({ t: 'st', state: localPause(), x: r1(P.x), z: r1(P.z), ay: r2(P.aimYaw), my: r2(P.moveYaw), mv: P.moving > 0.3 ? 1 : 0, hp: Math.round(P.hp), mhp: P.maxHp, dead: P.dead ? 1 : 0, arm: P.arm }); }
     if (NET.holdAcc > 0.1) { netSend({ t: 'hold', dt: r2(NET.holdAcc) }); NET.holdAcc = 0; }
     if (S.state !== 'title') setText('roomTag', 'Sala ' + ROOM + ' · ' + (OTHERS.size + 1) + ' jogadores' + (NET.lastSnap && performance.now() - NET.lastSnap > 2500 ? ' · sinal fraco' : ''));
   }
 }
 // --- lobby buttons
-function roomUrl(code, host) { const u = new URL(location.href); u.search = ''; u.hash = location.hash === '#touch' ? '#touch' : ''; if (code) { u.searchParams.set('sala', code); if (host) u.searchParams.set('criar', '1'); } if (QS.get('peer')) u.searchParams.set('peer', QS.get('peer')); return u.toString(); }
+function roomUrl(code, host) { const u = new URL(location.href); u.search = ''; u.hash = location.hash === '#touch' ? '#touch' : ''; if (code) { u.searchParams.set('sala', code); if (host) u.searchParams.set('criar', '1'); } if (PEER_OPTS.host && QS.get('peer')) u.searchParams.set('peer', QS.get('peer')); return u.toString(); }
+async function inviteFriend(ev) {
+  const guestLink = roomUrl(ROOM, false).split('#')[0];
+  const b = ev.currentTarget;
+  try {
+    await navigator.clipboard.writeText(guestLink);
+    b.textContent = 'Link copiado!';
+    setTimeout(() => { b.textContent = b.id === 'invite' ? 'Copiar convite' : 'Convite'; }, 2500);
+  } catch (_) { prompt('Copie o convite da sala ' + ROOM, guestLink); }
+}
+$('invite').onclick = $('pauseInvite').onclick = inviteFriend;
 $('btnMp').onclick = () => {
   if (!MP_OK) { $('mpPanel').hidden = false; $('mpPanel').querySelector('.mp-row').hidden = true; $('mpNote').innerHTML = 'O modo com amigos funciona no app instalável do Miniblox. Abra <a href="https://psichaves-sudo.github.io/miniblox/" target="_blank" rel="noopener" style="color:var(--yellow)">psichaves-sudo.github.io/miniblox</a> no celular.'; return; }
   $('mpPanel').hidden = !$('mpPanel').hidden;
 };
-$('btnCreate').onclick = () => { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 4; i++) c += A[Math.floor(Math.random() * A.length)]; location.href = roomUrl(c, true); };
-$('btnJoin').onclick = () => { const c = $('mpCode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length < 4) { $('mpNote').textContent = 'O código tem 4 letras ou números.'; return; } location.href = roomUrl(c, false); };
+$('btnCreate').onclick = () => { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c = ''; for (const b of crypto.getRandomValues(new Uint32Array(4))) c += A[b % A.length]; location.href = roomUrl(c, true); };
+$('btnJoin').onclick = () => { const c = $('mpCode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length < 4) { $('mpNote').textContent = 'Digite os 4 caracteres do código da sala.'; return; } location.href = roomUrl(c, false); };
 $('mpCode').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('btnJoin').click(); });
 $('btnLeave').onclick = () => { location.href = roomUrl('', false); };
 if (NET.active) {
@@ -4899,7 +5150,7 @@ function stickHome() {
   if (TS.aim.id === null) { r.style.left = (innerWidth - 84) + 'px'; r.style.top = (innerHeight - 84) + 'px'; r.querySelector('i').style.transform = ''; }
 }
 function stickDown(st, e) {
-  if (st.id !== null) return;
+  if (st.id !== null || (pausedWorld() && !(st === TS.aim && BUILD.mode))) return;
   SFX.init(); MUSIC.init(SFX.audio());
   st.id = e.pointerId; st.ox = e.clientX; st.oy = e.clientY; st.x = st.y = st.mag = 0; st.t0 = performance.now();
   try { e.target.setPointerCapture(e.pointerId); } catch (err) {}
@@ -4928,7 +5179,7 @@ function aimStickChanged() {
     const fx = Math.sin(cam.yaw), fz = Math.cos(cam.yaw), rx = -fz, rz = fx;
     TS.yaw = Math.atan2(fx * -st.y + rx * st.x, fz * -st.y + rz * st.x);
   }
-  if (S.state !== 'play' || BUILD.mode) { TS.fire = false; return; }
+  if (S.state !== 'play' || pausedWorld()) { TS.fire = false; return; }
   if (weaponAuto()) TS.fire = st.mag > 0.35;
   else { TS.fire = false; if (st.mag > 0.5 && st.armed) { st.armed = false; mouse.queued = 0.3; } if (st.mag < 0.25) st.armed = true; }
 }
@@ -4953,8 +5204,9 @@ tbutton('tbAct', () => { keys['e'] = true; interact(); }, () => { keys['e'] = fa
 tbutton('tbHold', () => { keys['f'] = true; }, () => { keys['f'] = false; });
 tbutton('tbKit', () => useKit());
 tbutton('tbMenu', () => { if (S.state === 'play') setPause(true); else if (S.state === 'paused') setPause(false); });
-tbutton('tbZoom', () => { const z = [0.42, 0.6, 0.82]; const i = z.findIndex(v => v > cam.zt + 0.01); cam.zt = z[i < 0 ? 0 : i]; });
-tbutton('tbBuild', () => { if (BUILD.mode) cancelBuild(); document.body.classList.toggle('buildOpen'); });
+$('pmZoom').hidden = !TOUCH;
+$('pmZoom').onclick = () => { const z = [0.42, 0.6, 0.82]; const i = z.findIndex(v => v > cam.zt + 0.01); cam.zt = z[i < 0 ? 0 : i]; setPause(false); };
+tbutton('tbBuild', () => { if (P.dead) return; if (BUILD.mode) cancelBuild(); document.body.classList.toggle('buildOpen'); });
 tbutton('tbPlace', () => {
   if (!BUILD.mode) return;
   if (BUILD.mode === 'wall') { BUILD.dragStart = { x: Math.round(groundAim.x), z: Math.round(groundAim.z) }; finishWallDrag(); }
@@ -5000,7 +5252,7 @@ function updateTouchButtons() {
   else if (nearestLamp()) hold = 'ACENDER';
   else if (nearestBeacon() && nearestBeacon().level < beaconMax(nearestBeacon())) hold = 'ALIMENTAR';
   tbSet('tbHold', !!hold && !BUILD.mode, hold);
-  tbSet('tbKit', true, 'KIT ' + P.kits);
+  tbSet('tbKit', P.kits > 0 && !BUILD.mode, 'KIT ' + P.kits);
   $('tbKit').classList.toggle('cd', P.kits <= 0);
   $('tbDash').classList.toggle('cd', P.dashCd > 0);
   $('tbSpec').classList.toggle('cd', P.specCd > 0);
@@ -5032,7 +5284,7 @@ addEventListener('resize', onResize); onResize();
 function updateMusic() {
   if (S.state === 'title') { MUSIC.setMood('calm'); MUSIC.setDuck(false); MUSIC.setHeart(0); MUSIC.setDrone(0); return; }
   if (S.state === 'over') { MUSIC.setMood('over'); MUSIC.setDuck(false); MUSIC.setHeart(0); MUSIC.setDrone(0); return; }
-  MUSIC.setDuck(S.state === 'paused' || S.state === 'skin' || S.state === 'book' || S.state === 'bench');
+  MUSIC.setDuck(pausedWorld());
   let mood = 'calm';
   if (monsters.some(m => m.d.boss)) mood = 'boss';
   else if (W.phase === 'wave') mood = 'combat';
@@ -5049,23 +5301,29 @@ let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
-  UT.value += dt;
+  const paused = syncPause();
+  if (!paused) UT.value += dt;
   netTick(dt);
-  if (S.state === 'play' || (NET.active && S.started && MP_LIVE.has(S.state))) {
+  if (S.state === 'play' && !paused) {
     let gdt = dt; if (S.hitStop > 0) { S.hitStop -= dt; gdt *= 0.1; }
     update(gdt);
     updateHUD(dt);
     if (XP.pending > 0 && !P.dead && S.state === 'play') openLevelUp();
+  } else if (paused) {
+    if (S.state === 'play') {
+      if (BUILD.mode) { updateAim(); updateBuild(); }
+      updatePrompt(); updateHUD(dt);
+    }
   } else {
     if (S.state === 'title') S.time += dt;
     for (const b of beacons) { b.mesh.userData.crystal.rotation.y += dt * 1.5; }
-    if (S.state === 'skin') { fig.upper.rotation.y = P.aimYaw; animateFig(0); }
     if (S.state === 'over') { studs.update(dt); chunks.update(dt); }
     updateToast(dt);
   }
-  sparks.update(dt); smoke.update(dt); updateRings(dt);
+  if (!paused) { sparks.update(dt); smoke.update(dt); updateRings(dt); }
   updateMusic();
-  updateCamera(dt);
+  if (!paused || S.state === 'skin' || (S.state === 'play' && (BUILD.mode || !cam.init))) updateCamera(dt);
+  else if (cam.init) { camera.position.copy(cam.pos); camera.lookAt(cam.look); }
   renderer.render(scene, camera);
 }
 requestAnimationFrame(frame);
