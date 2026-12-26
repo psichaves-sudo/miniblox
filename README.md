@@ -4,6 +4,25 @@ Jogo 3D de blocos para navegador e celular: monte defesas, acenda faróis e afas
 
 **Jogar:** https://psichaves-sudo.github.io/miniblox/
 
+## Competição · Conquista das Sete Vilas
+
+Abra [a arena](https://psichaves-sudo.github.io/miniblox/conquista/) ou [treine com Lume](https://psichaves-sudo.github.io/miniblox/conquista/?treino=1). A competição é independente do progresso no jogo original.
+
+1. Uma pessoa cria a sala e compartilha o convite com até três amigos. Todos devem abrir **Competição**. Os convidados marcam **Estou pronto** antes da largada. O criador mantém a aba aberta e em primeiro plano.
+2. Escolha uma vila pelo mapa ou pelas teclas 1 a 7. Para caminhar manualmente, arraste o dedo pela ilha ou use WASD ou as setas. M abre o mapa. Cada jogador começa com 8 peças e pode pegar suas próprias caixas douradas pelo caminho.
+3. Toque em **Instalar farol** na praça ou pressione E. Fique ali por 5 segundos. A chave reduz o tempo para 3 segundos. O primeiro a concluir fica com a vila até o final. Se duas obras terminarem juntas, ambos podem tentar de novo sem perder peças. Quando as sete vilas tiverem dono, vence quem tiver mais. A vitória pode ser compartilhada.
+4. Q troca o equipamento. B monta uma pista de impulso que todos podem usar. A cada 4 XP, escolha uma das três habilidades ou guarde a escolha. Para mudar de capacete, abra o menu em uma praça ou no acampamento.
+
+### Uma pausa durante a disputa
+
+- **Menu** ou Esc abre as opções enquanto a corrida continua. O mapa também mantém o jogo em andamento.
+- **Entrar no Refúgio** interrompe sua construção e preserva vilas, peças e XP. Você sai da ilha e deixa de receber recompensas. Volte à última praça sua que visitou ou ao acampamento caso ainda não tenha conquistado uma vila. Ocultar a aba durante a corrida também ativa o Refúgio.
+- **Pedir pausa para todos** abre uma votação de 15 segundos. A corrida para se todos os conectados aceitarem. Qualquer um pode retomá-la com uma contagem de 3 segundos. Há um intervalo de 60 segundos de corrida entre pedidos.
+- A cada 5 minutos de corrida, o **Conselho dos Construtores** congela o jogo por até 30 segundos. Prepare uma rota, uma pista ou seu equipamento. Se todos os jogadores ativos marcarem **Estou pronto**, a contagem começa mais cedo. No treino, use **Menu → Testar Conselho agora**.
+- Em caso de queda, o convidado pode tentar voltar pela mesma aba e código em até 90 segundos. A sala depende do aparelho do criador e da conexão direta entre os jogadores. Fechar a aba do criador encerra a sala. O modo online não usa um servidor pago de retransmissão.
+
+Para conferir as regras localmente, execute `node conquista/test.cjs`.
+
 ## Instalar no celular
 
 - **Android (Chrome):** abra o link e toque em *Instalar app* na tela inicial do jogo, ou no menu do navegador em *Instalar aplicativo*.

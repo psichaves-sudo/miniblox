@@ -270,6 +270,8 @@ body.tps #game{cursor:none}
   .modes{grid-template-columns:1fr}
 }
 /* ---------- multiplayer lobby, progress code, name tags ---------- */
+.mp-choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.mp-choices a{text-decoration:none}
 .mp{margin:4px 0 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .mp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mp input,.prog input,.prog textarea{font-family:var(--font-display);font-size:16px;letter-spacing:.12em;text-transform:uppercase;background:#0e0820;color:var(--ink);border:2px solid #4a3a7a;border-radius:8px;padding:8px 10px;width:8.5em}
@@ -487,7 +489,10 @@ body.touch #skin .card{max-width:min(420px,55vw)}
       <div id="mpStatus" role="status" hidden></div>
       <button class="bbtn" id="invite" type="button" hidden>Copiar convite</button>
       <button class="bbtn y" id="mpRetry" type="button" hidden>Tentar novamente</button>
-      <button class="bbtn" id="btnMp" type="button">Jogar com amigos</button>
+      <div class="mp-choices">
+        <button class="bbtn" id="btnMp" type="button">Cooperativo</button>
+        <a class="bbtn y" id="competition" href="conquista/index.html">Competição · 7 vilas</a>
+      </div>
       <div id="mpPanel" hidden>
         <div class="mp-row"><button class="bbtn y" id="btnCreate" type="button">Criar sala</button><span class="sub" style="margin:0">ou entre com o código</span><input id="mpCode" maxlength="4" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" autocomplete="off" aria-label="Código da sala"><button class="bbtn" id="btnJoin" type="button">Entrar</button></div>
         <p class="sub" id="mpNote" style="margin:8px 0 0">De 2 a 4 jogadores defendem a mesma vila. Compartilhe o código apenas com amigos. Mantenha o jogo aberto no aparelho que criou a sala.</p>
@@ -5047,6 +5052,7 @@ async function inviteFriend(ev) {
   } catch (_) { prompt('Copie o convite da sala ' + ROOM, guestLink); }
 }
 $('invite').onclick = $('pauseInvite').onclick = inviteFriend;
+if (window.MBX_LOCAL) $('competition').hidden = true;
 $('btnMp').onclick = () => {
   if (!MP_OK) { $('mpPanel').hidden = false; $('mpPanel').querySelector('.mp-row').hidden = true; $('mpNote').innerHTML = 'O modo com amigos funciona no app instalável do Miniblox. Abra <a href="https://psichaves-sudo.github.io/miniblox/" target="_blank" rel="noopener" style="color:var(--yellow)">psichaves-sudo.github.io/miniblox</a> no celular.'; return; }
   $('mpPanel').hidden = !$('mpPanel').hidden;
@@ -5056,7 +5062,7 @@ $('btnJoin').onclick = () => { const c = $('mpCode').value.toUpperCase().replace
 $('mpCode').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('btnJoin').click(); });
 $('btnLeave').onclick = () => { location.href = roomUrl('', false); };
 if (NET.active) {
-  $('btnMp').hidden = true; $('btnLeave').hidden = false; $('roomTag').hidden = false;
+  $('btnMp').hidden = true; $('competition').hidden = true; $('btnLeave').hidden = false; $('roomTag').hidden = false;
   $('btnPlay').textContent = NET.host ? 'Começar partida' : 'Entrar na partida';
   if (NET.client) document.querySelectorAll('#modeList, #title .lbl').forEach(e => { if (e.id === 'modeList' || e.textContent === 'DIFICULDADE') e.hidden = true; });
 }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#17172f">
+<meta name="referrer" content="no-referrer">
+<title>Conquista das Sete Vilas · Miniblox</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Ilha das sete vilas"></canvas>
+<div id="shade"></div>
+<main id="home" class="screen">
+ <section class="card intro">
+  <div class="brand">MINI<span>BLOX</span></div>
+  <div class="eyebrow">COMPETIÇÃO &nbsp; / &nbsp; 2 A 4 JOGADORES</div>
+  <h1>Conquista das Sete&nbsp;Vilas</h1>
+  <p>Erga um farol na praça para ficar com a vila. Quem conquistar mais vilas vence. Sem combate entre jogadores.</p>
+  <button id="create" class="primary wide" data-act="create">Criar sala</button>
+  <form id="join"><input aria-label="Código da sala" id="code" placeholder="CÓDIGO" autocapitalize="characters" maxlength="4" autocomplete="off" spellcheck="false" required><button>Entrar na sala</button></form>
+  <button class="wide mint" data-act="practice">Treinar com Lume</button>
+  <div class="foot"><a id="classic" href="../index.html">← Jogo original</a><small id="network">Treino disponível offline</small></div>
+  <p id="error" role="alert" hidden></p>
+ </section>
+</main>
+<div id="waiting" class="screen" hidden><section class="card"><h2 id="status">Conectando…</h2><p id="details" role="status"></p><button data-act="retry" class="primary" id="retry">Tentar novamente</button> <button data-act="exit">Voltar</button></section></div>
+<div id="lobby" class="screen" hidden><section class="card" id="room"></section></div>
+<div id="hud" hidden>
+ <div class="top">
+  <div id="scores" class="glass"></div>
+  <div id="stats" class="glass"></div>
+  <div class="push"></div>
+  <button class="compact" data-act="map" id="mapButton">Mapa</button>
+  <button class="compact primary" data-act="menu" id="menuButton">Menu</button>
+ </div>
+ <button id="radar" data-act="map" aria-label="Abrir mapa"></button>
+ <div id="notice" role="status"></div>
+ <div id="bottom">
+  <div id="task"></div>
+  <div id="quick"></div>
+ </div>
+ <div id="keys">WASD ou setas · M mapa · Q equipamento · B pista · Esc menu</div>
+ <div id="clock" class="glass"></div>
+</div>
+<div id="stick" hidden><div></div></div>
+<div id="labels"></div>
+<div id="modal" hidden></div>
+<div id="vote" class="glass" hidden></div>
+<script src="../three.min.js"></script>
+<script src="../peerjs.min.js"></script>
+<script src="rules.js"></script>
+<script src="island.js"></script>
+<script src="room.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
